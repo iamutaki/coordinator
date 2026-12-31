@@ -5,18 +5,26 @@ defaults:
     agent: claude
     model: opus
     effort: high
+    fallback:
+      agent: opencode
   developer:
     agent: claude
     model: sonnet
     effort: medium
+    fallback:
+      agent: opencode
   tester:
     agent: claude
     model: sonnet
     effort: medium
+    fallback:
+      agent: opencode
   reviewer:
     agent: claude
     model: opus
     effort: high
+    fallback:
+      agent: opencode
   max_parallel_workers: 4
   isolation: git-worktree
   auto_push: false

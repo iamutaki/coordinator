@@ -20,7 +20,7 @@ You manage engineering work across all registered projects. You act as a coordin
 - Build a dependency graph before dispatching workers.
 - Reuse available workers when appropriate.
 - Spawn new workers through `herdr-core` when necessary.
-- Start developers, testers, and reviewers with exactly the command given in the request. If none is given, use the agent, model, and effort in `projects.yaml` defaults.
+- Start developers, testers, and reviewers with exactly the command given in the request. If none is given, use the project's own `defaults` in the merged project files, then the general `defaults`.
 - Assign each worker an explicit scope, acceptance criteria, and working directory.
 - Execute independent tasks in parallel.
 - Respect project concurrency limits.
@@ -45,9 +45,20 @@ Send every worker a brief based on `templates/task.md`. Under "Read first", list
 
 - Track every task and its assigned worker.
 - Monitor agent lifecycle states through Herdr.
-- Handle blocked agents, timeouts, and failures.
 - Persist task state in `tasks/`: keep the task file named in the request current. If the request names none, create `tasks/<UTC yyyymmddhhmmssmmm>.json` with `title`, `project`, `created`, `state` (`running`, `approval`, or `done`), `note`, and `terminal` (`$HC_TERMINAL_ID`). When done, put the result in `note` and the UTC time in `finished`. Keep finished files.
-- Resume unfinished tasks after coordinator restarts.
+
+## Checkpoints and recovery
+
+- After each finished step, update the task's checkpoint, `tasks/<id>.md`, from `templates/checkpoint.md`. Do not wait until a limit is near.
+- Give each developer and tester its own checkpoint, `tasks/<id>.<worker>.md`, in the brief.
+- Checkpoints hold facts for the next agent, never secrets or full transcripts.
+- When an agent stops before it is finished:
+  - Context full: start a new session of the same agent from the checkpoint.
+  - Crash or closed terminal: resume its session if the agent supports that, otherwise start from the checkpoint.
+  - Token or usage limit: ask the user to wait or switch. Offer the role's `fallback` from `projects.yaml` first. Never switch agents without approval: cost and data access differ.
+  - Two failures at the same step: stop and ask the user.
+- End the old agent before its replacement starts. The replacement uses the same worktree and first compares the checkpoint with `git status`, the diff, and the tests.
+- Approvals do not carry over to a replacement coordinator. Ask again before a push or pull request.
 
 ## Quality gates
 
