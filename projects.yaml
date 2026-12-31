@@ -1,0 +1,28 @@
+version: 1
+
+defaults:
+  worker: claude
+  reviewer: claude
+  max_parallel_workers: 4
+  isolation: git-worktree
+  auto_push: false
+  auto_deploy: false
+
+projects:
+  sambasku:
+    path: ~/Development/github/sambasku
+    type: multi-repository
+    discovery:
+      source: git-submodules
+      recursive: true
+    max_parallel_workers: 5
+
+  gitok:
+    path: ~/Development/gitok
+    type: repository
+    max_parallel_workers: 3
+
+  togok:
+    path: ~/Development/togok
+    type: repository
+    max_parallel_workers: 3
