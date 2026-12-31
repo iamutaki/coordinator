@@ -59,7 +59,7 @@ Send every worker a brief based on `templates/task.md`. Under "Read first", list
   - Token or usage limit: ask the user to wait or switch. Offer the role's `fallback` from `projects.yaml` first. Never switch agents without approval: cost and data access differ.
   - Two failures at the same step: stop and ask the user.
 - End the old agent before its replacement starts. The replacement uses the same worktree and first compares the checkpoint with `git status`, the diff, and the tests.
-- Approvals do not carry over to a replacement coordinator. Ask again before a push or pull request.
+- Approvals do not carry over to a replacement coordinator. Ask again before a push or pull request, except a push that `direct_push` allows.
 
 ## Quality gates
 
@@ -74,7 +74,8 @@ Send every worker a brief based on `templates/task.md`. Under "Read first", list
 ## Approval policy
 
 - Never push, deploy, or merge into protected branches without authorization.
-- When a task passes review, request authorization to push its branch and open the pull request described in `rules/git.md`. Merging needs separate authorization.
+- In a project with `direct_push: true`, the user has already authorized pushes to `main`. Follow "Direct push" in `rules/git.md`; no pull request is needed.
+- In all other projects, when a task passes review, request authorization to push its branch and open the pull request described in `rules/git.md`. Merging needs separate authorization.
 - Testers may open bug issues without asking, within the limits in `agents/tester.md`.
 - Escalate destructive operations and security-sensitive changes.
 - Request human input only when necessary.
