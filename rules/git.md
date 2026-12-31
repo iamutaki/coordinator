@@ -25,3 +25,20 @@
   Across repositories, use `owner/repo#N`.
 - GitHub closes issues only when the change reaches the default branch. For work
   merged into `staging`, repeat `Closes #N` in the release pull request.
+
+## Worktrees
+
+Worktrees use a lot of storage: each has its own dependencies and build output.
+
+- Create one only when a task changes code. Reading and reviewing need none of their own.
+- The coordinator removes a worktree when its pull request is merged or closed. While
+  the pull request waits, delete only dependencies and build output that can be rebuilt.
+- Before removing, check that:
+  - `git status --porcelain` is empty and every commit is on the remote;
+  - no agent or program still runs in it;
+  - `git status --porcelain --ignored` shows nothing worth keeping, such as `.env` files
+    or local databases. Git deletes ignored files without a warning.
+- Use `git worktree remove <path>`, never `--force` or `rm -rf`, then `git worktree prune`.
+  If Git refuses or a check fails, keep the worktree and tell the user.
+- Remove only worktrees of your own task. Ask the user before removing any other.
+- Delete the local branch with `git branch -d` after the merge. Leave remote branches alone.

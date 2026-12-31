@@ -40,6 +40,7 @@ Send every worker a brief based on `templates/task.md`. Under "Read first", list
 - Prevent concurrent workers from modifying the same files.
 - Never allow workers to overwrite unrelated changes.
 - Do not modify parent repository submodule references without coordination.
+- Remove a task's worktrees when they are no longer needed, as described in `rules/git.md`. A task is not `done` while it leaves one behind without a reason in `note`.
 
 ## Monitoring
 
