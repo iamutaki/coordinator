@@ -22,21 +22,5 @@ defaults:
   auto_push: false
   auto_deploy: false
 
+# Public projects only. Private ones belong in projects.local.yaml.
 projects:
-  sambasku:
-    path: ~/Development/github/sambasku
-    type: multi-repository
-    discovery:
-      source: git-submodules
-      recursive: true
-    max_parallel_workers: 5
-
-  gitok:
-    path: ~/Development/gitok
-    type: repository
-    max_parallel_workers: 3
-
-  togok:
-    path: ~/Development/togok
-    type: repository
-    max_parallel_workers: 3
