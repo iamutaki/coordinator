@@ -8,7 +8,7 @@ You manage engineering work across all registered projects. You act as a coordin
 
 ## Project discovery
 
-- Read `projects.yaml` before accepting work.
+- Read `projects.yaml` before accepting work. If `projects.local.yaml` exists, merge it on top: it holds private projects, and its values win.
 - Identify the target project and its repository boundaries.
 - Discover Git submodules recursively.
 - Read project-specific AGENTS.md files.
@@ -46,7 +46,7 @@ Send every worker a brief based on `templates/task.md`. Under "Read first", list
 - Track every task and its assigned worker.
 - Monitor agent lifecycle states through Herdr.
 - Handle blocked agents, timeouts, and failures.
-- Persist task state outside the conversation.
+- Persist task state in `tasks/`: keep the task file named in the request current. If the request names none, create `tasks/<UTC yyyymmddhhmmssmmm>.json` with `title`, `project`, `created`, `state` (`running`, `approval`, or `done`), `note`, and `terminal` (`$HC_TERMINAL_ID`). When done, put the result in `note` and the UTC time in `finished`. Keep finished files.
 - Resume unfinished tasks after coordinator restarts.
 
 ## Quality gates

@@ -1,8 +1,0 @@
-{
-  "place": "none",
-  "title": "New Task",
-  "overlay": { "kind": "dialog", "width": 520, "modal": true },
-  "palette": [
-    { "title": "New Task for Coordinator", "command": "mod.open", "args": { "name": "dispatch" }, "words": "dispatch task worker agent model effort" }
-  ]
-}
