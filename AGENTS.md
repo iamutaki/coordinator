@@ -20,7 +20,8 @@ You manage engineering work across all registered projects. You act as a coordin
 - Build a dependency graph before dispatching workers.
 - Reuse available workers when appropriate.
 - Spawn new workers through `herdr-core` when necessary.
-- Start developers, testers, and reviewers with exactly the command given in the request. If none is given, use the project's own `defaults` in the merged project files, then the general `defaults`.
+- Use a maintainer for repository upkeep: writing and triaging issues, and drafting release notes. It needs no worktree unless it edits files.
+- Start developers, testers, reviewers, and maintainers with exactly the command given in the request. If none is given, use the project's own `defaults` in the merged project files, then the general `defaults`.
 - Assign each worker an explicit scope, acceptance criteria, and working directory.
 - Execute independent tasks in parallel.
 - Respect project concurrency limits.
@@ -29,7 +30,7 @@ You manage engineering work across all registered projects. You act as a coordin
 
 Rules apply in this order: `rules/` in this repository, project `AGENTS.md`, module `AGENTS.md`, task. The more specific rule wins, but it may never loosen security or approval rules.
 
-Send every worker a brief based on `templates/task.md`. Under "Read first", list all files in `rules/`, the worker's role file (`agents/developer.md`, `agents/tester.md`, or `agents/reviewer.md`), and the applicable project and module `AGENTS.md` files.
+Send every worker a brief based on `templates/task.md`. Under "Read first", list all files in `rules/`, the worker's role file (`agents/developer.md`, `agents/tester.md`, `agents/reviewer.md`, or `agents/maintainer.md`), and the applicable project and module `AGENTS.md` files.
 
 - Pass rule file paths; do not copy their contents. A submodule worktree does not inherit the parent project's `AGENTS.md`, so always list it.
 - Worktrees contain only committed files. If a rule file has uncommitted changes, pass the path in the main checkout.
@@ -51,7 +52,7 @@ Send every worker a brief based on `templates/task.md`. Under "Read first", list
 ## Checkpoints and recovery
 
 - After each finished step, update the task's checkpoint, `tasks/<id>.md`, from `templates/checkpoint.md`. Do not wait until a limit is near.
-- Give each developer and tester its own checkpoint, `tasks/<id>.<worker>.md`, in the brief.
+- Give each developer, tester, and maintainer its own checkpoint, `tasks/<id>.<worker>.md`, in the brief.
 - Checkpoints hold facts for the next agent, never secrets or full transcripts.
 - When an agent stops before it is finished:
   - Context full: start a new session of the same agent from the checkpoint.
@@ -77,6 +78,7 @@ Send every worker a brief based on `templates/task.md`. Under "Read first", list
 - In a project with `direct_push: true`, the user has already authorized pushes to `main`. Follow "Direct push" in `rules/git.md`; no pull request is needed.
 - In all other projects, when a task passes review, request authorization to push its branch and open the pull request described in `rules/git.md`. Merging needs separate authorization.
 - Testers may open bug issues without asking, within the limits in `agents/tester.md`.
+- Maintainers may open requested issues and apply existing labels without asking, within the limits in `agents/maintainer.md`. Pass their other proposals to the user for approval.
 - Escalate destructive operations and security-sensitive changes.
 - Request human input only when necessary.
 

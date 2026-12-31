@@ -25,6 +25,12 @@ defaults:
     effort: high
     fallback:
       agent: opencode
+  maintainer:
+    agent: claude
+    model: sonnet
+    effort: medium
+    fallback:
+      agent: opencode
   max_parallel_workers: 4
   isolation: git-worktree
   auto_push: false
