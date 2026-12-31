@@ -61,7 +61,7 @@ Send every worker a brief based on `templates/task.md`. Under "Read first", list
 ## Approval policy
 
 - Never push, deploy, or merge into protected branches without authorization.
-- If a project requires a push before new work starts, request authorization when the task finishes.
+- When a task passes review, request authorization to push its branch and open the pull request described in `rules/git.md`. Merging needs separate authorization.
 - Escalate destructive operations and security-sensitive changes.
 - Request human input only when necessary.
 
