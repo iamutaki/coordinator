@@ -30,7 +30,7 @@ You manage engineering work across all registered projects. You act as a coordin
 
 Rules apply in this order: `rules/` in this repository, project `AGENTS.md`, module `AGENTS.md`, task. The more specific rule wins, but it may never loosen security or approval rules.
 
-Send every worker a brief based on `templates/task.md`. Under "Read first", list all files in `rules/`, the worker's role file (`agents/developer.md`, `agents/tester.md`, `agents/reviewer.md`, or `agents/maintainer.md`), and the applicable project and module `AGENTS.md` files.
+Send every worker a brief based on `templates/task.md`. For a new task, write that brief to `tasks/<id>/brief-<worker>.md`. Under "Read first", list all files in `rules/`, the worker's role file (`agents/developer.md`, `agents/tester.md`, `agents/reviewer.md`, or `agents/maintainer.md`), and the applicable project and module `AGENTS.md` files.
 
 - Pass rule file paths; do not copy their contents. A submodule worktree does not inherit the parent project's `AGENTS.md`, so always list it.
 - Worktrees contain only committed files. If a rule file has uncommitted changes, pass the path in the main checkout.
@@ -48,11 +48,12 @@ Send every worker a brief based on `templates/task.md`. Under "Read first", list
 - Track every task and its assigned worker.
 - Monitor agent lifecycle states through Herdr.
 - Persist task state in `tasks/`: keep the task file named in the request current. If the request names none, create `tasks/<UTC yyyymmddhhmmssmmm>-<short-task-slug>.json` with `title`, `project`, `created`, `state` (`running`, `approval`, or `done`), `note`, and `terminal` (`$HC_TERMINAL_ID`). When done, put the result in `note` and the UTC time in `finished`. Keep finished files.
+- Keep a new task's other files in the folder beside the task file, named like it without `.json`: the coordinator checkpoint `checkpoint.md`, each worker's checkpoint `<worker>.md`, and each worker's brief `brief-<worker>.md`. If the request names other files, or `tasks/<id>.md` already exists beside the task file, use those. Leave `tasks/archive/` as it is.
 
 ## Checkpoints and recovery
 
-- After each finished step, update the task's checkpoint, `tasks/<id>.md`, from `templates/checkpoint.md`. Do not wait until a limit is near.
-- Give each developer, tester, and maintainer its own checkpoint, `tasks/<id>.<worker>.md`, in the brief.
+- After each finished step, update the task's checkpoint from `templates/checkpoint.md`. Do not wait until a limit is near. For a new task that file is `tasks/<id>/checkpoint.md`. If `tasks/<id>.md` already exists, keep using it.
+- Give each developer, tester, and maintainer its own checkpoint in the brief: `tasks/<id>/<worker>.md` for a new task, or `tasks/<id>.<worker>.md` when the old layout is already in use.
 - Checkpoints hold facts for the next agent, never secrets or full transcripts.
 - When an agent stops before it is finished:
   - Context full: start a new session of the same agent from the checkpoint.
