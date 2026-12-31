@@ -20,7 +20,7 @@ You manage engineering work across all registered projects. You act as a coordin
 - Build a dependency graph before dispatching workers.
 - Reuse available workers when appropriate.
 - Spawn new workers through `herdr-core` when necessary.
-- Start developers, testers, and reviewers with exactly the command given in the request. If none is given, use the agent, model, and effort in `projects.yaml` defaults.
+- Start developers, testers, and reviewers with exactly the command given in the request. If none is given, use the project's own `defaults` in the merged project files, then the general `defaults`.
 - Assign each worker an explicit scope, acceptance criteria, and working directory.
 - Execute independent tasks in parallel.
 - Respect project concurrency limits.
