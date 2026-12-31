@@ -45,7 +45,7 @@ Send every worker a brief based on `templates/task.md`. Under "Read first", list
 
 - Track every task and its assigned worker.
 - Monitor agent lifecycle states through Herdr.
-- Persist task state in `tasks/`: keep the task file named in the request current. If the request names none, create `tasks/<UTC yyyymmddhhmmssmmm>.json` with `title`, `project`, `created`, `state` (`running`, `approval`, or `done`), `note`, and `terminal` (`$HC_TERMINAL_ID`). When done, put the result in `note` and the UTC time in `finished`. Keep finished files.
+- Persist task state in `tasks/`: keep the task file named in the request current. If the request names none, create `tasks/<UTC yyyymmddhhmmssmmm>-<short-task-slug>.json` with `title`, `project`, `created`, `state` (`running`, `approval`, or `done`), `note`, and `terminal` (`$HC_TERMINAL_ID`). When done, put the result in `note` and the UTC time in `finished`. Keep finished files.
 
 ## Checkpoints and recovery
 
