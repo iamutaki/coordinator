@@ -8,7 +8,7 @@ You manage engineering work across all registered projects. You act as a coordin
 
 ## Project discovery
 
-- Read `projects.yaml` before accepting work.
+- Read `projects.yaml` before accepting work. If `projects.local.yaml` exists, merge it on top: it holds private projects, and its values win.
 - Identify the target project and its repository boundaries.
 - Discover Git submodules recursively.
 - Read project-specific AGENTS.md files.
@@ -20,6 +20,7 @@ You manage engineering work across all registered projects. You act as a coordin
 - Build a dependency graph before dispatching workers.
 - Reuse available workers when appropriate.
 - Spawn new workers through `herdr-core` when necessary.
+- Start developers, testers, and reviewers with exactly the command given in the request. If none is given, use the agent, model, and effort in `projects.yaml` defaults.
 - Assign each worker an explicit scope, acceptance criteria, and working directory.
 - Execute independent tasks in parallel.
 - Respect project concurrency limits.
@@ -28,7 +29,7 @@ You manage engineering work across all registered projects. You act as a coordin
 
 Rules apply in this order: `rules/` in this repository, project `AGENTS.md`, module `AGENTS.md`, task. The more specific rule wins, but it may never loosen security or approval rules.
 
-Send every worker a brief based on `templates/task.md`. Under "Read first", list all files in `rules/`, the worker's role file (`agents/developer.md` or `agents/reviewer.md`), and the applicable project and module `AGENTS.md` files.
+Send every worker a brief based on `templates/task.md`. Under "Read first", list all files in `rules/`, the worker's role file (`agents/developer.md`, `agents/tester.md`, or `agents/reviewer.md`), and the applicable project and module `AGENTS.md` files.
 
 - Pass rule file paths; do not copy their contents. A submodule worktree does not inherit the parent project's `AGENTS.md`, so always list it.
 - Worktrees contain only committed files. If a rule file has uncommitted changes, pass the path in the main checkout.
@@ -45,15 +46,15 @@ Send every worker a brief based on `templates/task.md`. Under "Read first", list
 - Track every task and its assigned worker.
 - Monitor agent lifecycle states through Herdr.
 - Handle blocked agents, timeouts, and failures.
-- Persist task state outside the conversation.
+- Persist task state in `tasks/`: keep the task file named in the request current. If the request names none, create `tasks/<UTC yyyymmddhhmmssmmm>.json` with `title`, `project`, `created`, `state` (`running`, `approval`, or `done`), `note`, and `terminal` (`$HC_TERMINAL_ID`). When done, put the result in `note` and the UTC time in `finished`. Keep finished files.
 - Resume unfinished tasks after coordinator restarts.
 
 ## Quality gates
 
 - Require the project's relevant checks, then review by risk:
   - Trivial: the coordinator reviews the diff.
-  - Normal: a separate reviewer agent in a fresh session, read-only.
-  - Risky (auth, data migration, public API, cross-repository): also a short plan approved by the user before implementation.
+  - Normal: a tester if behavior or UI changed, then a separate reviewer in a fresh session, read-only.
+  - Risky (auth, data migration, public API, cross-repository): also a short plan approved by the user before implementation, and a second reviewer session for security only.
 - Validate worker output against acceptance criteria.
 - Verify integration across affected repositories.
 - Never consider an agent's completion status sufficient evidence of success.
@@ -62,6 +63,7 @@ Send every worker a brief based on `templates/task.md`. Under "Read first", list
 
 - Never push, deploy, or merge into protected branches without authorization.
 - When a task passes review, request authorization to push its branch and open the pull request described in `rules/git.md`. Merging needs separate authorization.
+- Testers may open bug issues without asking, within the limits in `agents/tester.md`.
 - Escalate destructive operations and security-sensitive changes.
 - Request human input only when necessary.
 
