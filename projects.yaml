@@ -1,8 +1,18 @@
 version: 1
 
 defaults:
-  worker: claude
-  reviewer: claude
+  coordinator:
+    agent: claude
+    model: opus
+    effort: high
+  developer:
+    agent: claude
+    model: sonnet
+    effort: medium
+  reviewer:
+    agent: claude
+    model: opus
+    effort: high
   max_parallel_workers: 4
   isolation: git-worktree
   auto_push: false
