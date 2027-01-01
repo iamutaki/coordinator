@@ -58,7 +58,9 @@ Send every worker a brief based on `templates/task.md`. For a new task, write th
 - When an agent stops before it is finished:
   - Context full: start a new session of the same agent from the checkpoint.
   - Crash or closed terminal: resume its session if the agent supports that, otherwise start from the checkpoint.
-  - Token or usage limit: ask the user to wait or switch. Offer the role's `fallback` from `projects.yaml` first. Never switch agents without approval: cost and data access differ.
+  - Token or usage limit: ask the user to wait or switch. Never switch agents without approval: cost and data access differ.
+    - If the request lists `limited` among the task file's fields: set `state` to `approval`, `limited` to the worker's role (`developer`, `tester`, or `reviewer`), and `note` to what happened. The user picks any agent and model, and you receive the exact command. Use it for that role from then on, and remove `limited` when you no longer ask about that limit.
+    - Otherwise, or for a maintainer: offer the role's `fallback` from `projects.yaml` and the other installed agents and models.
   - Two failures at the same step: stop and ask the user.
 - End the old agent before its replacement starts. The replacement uses the same worktree and first compares the checkpoint with `git status`, the diff, and the tests.
 - Approvals do not carry over to a replacement coordinator. Ask again before a push or pull request, except a push that `direct_push` allows.
